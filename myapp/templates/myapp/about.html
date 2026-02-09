@@ -1,0 +1,44 @@
+{% extends 'myapp/base.html' %}
+
+{% block title %}About Us - MyApp{% endblock %}
+{% block meta_description %}Learn about MyApp's mission to provide exceptional service through innovation and dedication. Discover our core values of integrity, excellence, and customer satisfaction.{% endblock %}
+{% block meta_keywords %}about us, company mission, company values, MyApp{% endblock %}
+
+{% block content %}
+<article class="row justify-content-center">
+  <div class="col-lg-8">
+    <div class="card shadow-sm">
+      <div class="card-body p-5">
+        <header>
+          <h1 class="card-title mb-4">About Us</h1>
+          <p class="lead">
+            Welcome to MyApp. Here you can learn more about our mission, values, and what drives us to deliver exceptional service.
+          </p>
+        </header>
+        
+        <hr class="my-4">
+        
+        <section class="row mt-4">
+          <div class="col-md-6 mb-3">
+            <article>
+              <h2 class="h4">Our Mission</h2>
+              <p>To provide exceptional service and value to our customers through innovation and dedication.</p>
+            </article>
+          </div>
+          <div class="col-md-6 mb-3">
+            <article>
+              <h2 class="h4">Our Values</h2>
+              <p>Integrity, excellence, and customer satisfaction are at the heart of everything we do.</p>
+            </article>
+          </div>
+        </section>
+
+        <section class="mt-4">
+          <h2 class="h4">Why Choose Us?</h2>
+          <p>We combine years of experience with cutting-edge technology to deliver solutions that exceed expectations. Our team is committed to your success.</p>
+        </section>
+      </div>
+    </div>
+  </div>
+</article>
+{% endblock %}

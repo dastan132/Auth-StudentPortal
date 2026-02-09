@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="{% block meta_description %}MyApp - Your application description{% endblock %}" />
+    <meta name="keywords" content="{% block meta_keywords %}myapp, django, web app{% endblock %}" />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <title>{% block title %}MyApp - Home{% endblock %}</title>
+  </head>
+  <body>
+    <!-- Messages Section -->
+    {% if messages %}
+    <aside class="messages text-center" role="alert">
+      {% for i in messages %}
+      <div class="alert">{{i}}</div>
+      {% endfor %}
+    </aside>
+    {% endif %}
+
+    <!-- Main Navigation -->
+    <header>
+      <nav class="navbar navbar-expand-lg bg-body-tertiary" role="navigation" aria-label="Main navigation">
+        <div class="container-fluid">
+          <a class="navbar-brand" href="{% url 'home' %}">MyApp</a>
+          <button
+            class="navbar-toggler"
+            type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#navbarNav"
+            aria-controls="navbarNav"
+            aria-expanded="false"
+            aria-label="Toggle navigation"
+          >
+            <span class="navbar-toggler-icon"></span>
+          </button>
+          
+          <div class="collapse navbar-collapse" id="navbarNav">
+            {% if user.is_authenticated %}
+            <ul class="navbar-nav me-auto">
+              <li class="nav-item">
+                <a class="nav-link" href="{% url 'home' %}">Home</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="{% url 'about' %}">About</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="{% url 'recent' %}">Recent</a>
+              </li>
+            </ul>
+            <div class="d-flex gap-2">
+              <a class="btn btn-outline-danger" href="{% url 'logout' %}">Logout</a>
+            </div>
+            {% else %}
+            <ul class="navbar-nav me-auto">
+              <li class="nav-item">
+                <a class="nav-link" href="{% url 'about' %}">About</a>
+              </li>
+            </ul>
+            <div class="d-flex gap-2">
+              <a class="btn btn-outline-danger" href="{% url 'login' %}">Login</a>
+              <a class="btn btn-outline-warning" href="{% url 'signup' %}">Sign Up</a>
+            </div>
+            {% endif %}
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container mt-4">
+      {% block content %}{% endblock %}
+    </main>
+    <center>
+      <div class="display-5 ">{{user}}</div>
+      <div class="display-6">{{user.is_authenticated}}</div>
+    </center>
+
+    <!-- Footer (optional) -->
+    <footer class="text-center mt-5 mb-3">
+      <small>&copy; 2026 MyApp. All rights reserved.</small>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+  </body>
+</html>

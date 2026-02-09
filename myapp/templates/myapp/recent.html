@@ -1,0 +1,74 @@
+{% extends 'myapp/base.html' %}
+
+{% block title %}Recent Updates - MyApp{% endblock %}
+{% block meta_description %}Stay updated with the latest news, updates, and activities from MyApp. Discover what's new and trending.{% endblock %}
+{% block meta_keywords %}recent updates, latest news, MyApp updates, recent activity{% endblock %}
+
+{% block content %}
+<article>
+  <header class="mb-4">
+    <h1 class="display-5">Recent Updates</h1>
+    <p class="lead text-muted">Stay informed with our latest news, updates, and activities.</p>
+  </header>
+
+  <section class="row g-4">
+    <!-- Example recent item 1 -->
+    <div class="col-lg-4 col-md-6">
+      <article class="card h-100">
+        <div class="card-body">
+          <time datetime="2026-02-03" class="text-muted small">February 3, 2026</time>
+          <h2 class="h5 card-title mt-2">New Feature Released</h2>
+          <p class="card-text">We've launched an exciting new feature that enhances your experience and productivity.</p>
+          <a href="#" class="btn btn-sm btn-outline-primary">Read More</a>
+        </div>
+      </article>
+    </div>
+
+    <!-- Example recent item 2 -->
+    <div class="col-lg-4 col-md-6">
+      <article class="card h-100">
+        <div class="card-body">
+          <time datetime="2026-02-01" class="text-muted small">February 1, 2026</time>
+          <h2 class="h5 card-title mt-2">Platform Update</h2>
+          <p class="card-text">Our platform has been updated with performance improvements and bug fixes.</p>
+          <a href="#" class="btn btn-sm btn-outline-primary">Read More</a>
+        </div>
+      </article>
+    </div>
+
+    <!-- Example recent item 3 -->
+    <div class="col-lg-4 col-md-6">
+      <article class="card h-100">
+        <div class="card-body">
+          <time datetime="2026-01-28" class="text-muted small">January 28, 2026</time>
+          <h2 class="h5 card-title mt-2">Community Milestone</h2>
+          <p class="card-text">We've reached 10,000 active users! Thank you for being part of our community.</p>
+          <a href="#" class="btn btn-sm btn-outline-primary">Read More</a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- If no recent items (dynamic content) -->
+  {% comment %}
+  <section class="text-center py-5">
+    <p class="text-muted">No recent updates at the moment. Check back soon!</p>
+  </section>
+  {% endcomment %}
+
+  <!-- Pagination (if needed) -->
+  <nav aria-label="Recent updates pagination" class="mt-5">
+    <ul class="pagination justify-content-center">
+      <li class="page-item disabled">
+        <a class="page-link" href="#" tabindex="-1">Previous</a>
+      </li>
+      <li class="page-item active"><a class="page-link" href="#">1</a></li>
+      <li class="page-item"><a class="page-link" href="#">2</a></li>
+      <li class="page-item"><a class="page-link" href="#">3</a></li>
+      <li class="page-item">
+        <a class="page-link" href="#">Next</a>
+      </li>
+    </ul>
+  </nav>
+</article>
+{% endblock %}

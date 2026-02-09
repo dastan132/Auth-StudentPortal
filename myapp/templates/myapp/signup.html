@@ -1,0 +1,62 @@
+{% extends 'myapp/base.html' %}
+
+{% block title %}Sign Up - MyApp{% endblock %}
+{% block meta_description %}Create your free MyApp account today and start experiencing exceptional service and innovative solutions.{% endblock %}
+{% block meta_keywords %}sign up, register, create account, join MyApp{% endblock %}
+
+{% block extra_head %}
+<meta name="robots" content="noindex, nofollow">
+{% endblock %}
+
+{% block content %}
+<article class="row justify-content-center">
+  <div class="col-lg-6 col-md-8">
+    <div class="card shadow-sm">
+      <div class="card-body p-4">
+        <header class="text-center mb-4">
+          <h1 class="h3">Create Your Account</h1>
+          <p class="text-muted">Join MyApp and unlock all features</p>
+        </header>
+
+        <form action="" method="post" novalidate>
+          {% csrf_token %}
+          
+          <div class="mb-3">
+            {{ form.as_p }}
+          </div>
+          
+          <button type="submit" class="btn btn-success w-100">Create Account</button>
+        </form>
+
+        <hr class="my-4">
+
+        <footer class="text-center">
+          <p class="mb-0">
+            <small>Already have an account? <a href="{% url 'login' %}">Login here</a></small>
+          </p>
+        </footer>
+      </div>
+    </div>
+
+    <aside class="mt-3 text-center">
+      <small class="text-muted">
+        By signing up, you agree to our <a href="#">Terms of Service</a> and <a href="#">Privacy Policy</a>
+      </small>
+    </aside>
+
+    <section class="mt-4">
+      <div class="card bg-light">
+        <div class="card-body">
+          <h2 class="h6 mb-3">Why Join MyApp?</h2>
+          <ul class="list-unstyled mb-0">
+            <li class="mb-2">✓ Access to exclusive features</li>
+            <li class="mb-2">✓ Personalized dashboard</li>
+            <li class="mb-2">✓ Free forever plan available</li>
+            <li class="mb-0">✓ 24/7 customer support</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </div>
+</article>
+{% endblock %}
